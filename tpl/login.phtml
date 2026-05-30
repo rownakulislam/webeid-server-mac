@@ -1,0 +1,69 @@
+<h1 class="text-center mt-5">Authenticate with Web eID</h1>
+<p class="text-center mt-4">
+    <button type="button" class="btn btn-lg btn-primary" id="webeid-auth-button">
+        Authenticate
+    </button>
+</p>
+
+<div id="success-message" class="alert alert-success mt-4 text-center" style="display:none;">
+    <strong>Authenticated as:</strong> <span id="auth-subject"></span>
+</div>
+
+<div id="error-message" class="alert alert-danger mt-4">
+    <div class="message fw-bold"></div>
+    <div class="details mt-2"></div>
+</div>
+
+<script type="module">
+    "use strict";
+    import * as webeid from "./js/web-eid.js";
+    import { hideErrorMessage, showErrorMessage, checkHttpError } from "./js/errors.js";
+
+    hideErrorMessage();
+
+    const authButton     = document.querySelector("#webeid-auth-button");
+    const successMessage = document.querySelector("#success-message");
+    const authSubject    = document.querySelector("#auth-subject");
+    const csrfToken      = document.querySelector("#csrftoken").content;
+    const lang           = new URLSearchParams(window.location.search).get("lang") || "en";
+
+    authButton.addEventListener("click", async () => {
+        hideErrorMessage();
+        successMessage.style.display = "none";
+        authButton.disabled = true;
+
+        try {
+            const challengeResponse = await fetch("./nonce", {
+                method: "GET",
+                headers: { "Content-Type": "application/json" }
+            });
+            await checkHttpError(challengeResponse);
+            const { nonce } = await challengeResponse.json();
+
+            const authToken = await webeid.authenticate(nonce, { lang });
+
+            const authTokenResponse = await fetch("./validate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": csrfToken
+                },
+                body: JSON.stringify(authToken)
+            });
+            await checkHttpError(authTokenResponse);
+            const result = await authTokenResponse.json();
+
+            authSubject.textContent = result.sub;
+            successMessage.style.display = "block";
+
+        } catch (error) {
+            showErrorMessage(error);
+            let formData = new FormData();
+            formData.append("code", error.code);
+            fetch("./logger", { method: "POST", body: formData });
+            throw error;
+        } finally {
+            authButton.disabled = false;
+        }
+    });
+</script>

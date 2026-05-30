@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" id="csrftoken" content="<?php echo htmlspecialchars($token); ?>">
+    <base href="/">
+    <title>Web eID Research Demo</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <style>
+        #error-message { display: none; margin: 2rem auto; max-width: 640px; }
+        #error-message .details {
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.85em;
+            background: #f8f9fa;
+            padding: 0.75rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <span class="navbar-brand">Web eID Research Demo</span>
+        </div>
+    </nav>
+    <div class="container">
+        <?php echo $content; ?>
+    </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+vendor/
+composer.lock
+caddy
+caddy.exe
+localhost.key
+localhost.crt
+public/js/web-eid.js
+public/css/bootstrap.min.css
+*.log
+# certificates/ is intentionally NOT ignored — webeid-test-user.crt is public key only
