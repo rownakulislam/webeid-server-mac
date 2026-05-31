@@ -1,0 +1,7 @@
+{
+  "unverifiedCertificate": "<base64-DER cert from Windows MITM log>",
+  "signature": "<base64 signature from Windows MITM log>",
+  "algorithm": "RS256",
+  "format": "web-eid:1.0",
+  "appVersion": "https://web-eid.eu/web-eid-app/releases/2.9.0+927"
+}

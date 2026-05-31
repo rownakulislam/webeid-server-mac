@@ -1,0 +1,10 @@
+{
+  "name": "eu.webeid",
+  "description": "Web eID",
+  "path": "/FULL/PATH/TO/burp_bridge_spoof_mac.py",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://gnmckgbandlkacikdndelhfghdejfido/",
+    "chrome-extension://ncibgoaomkmdpilpocfeponihegamlic/"
+  ]
+}
